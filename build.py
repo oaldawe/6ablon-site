@@ -13,6 +13,10 @@ GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.osamaaldhawi.ta
 PAGES = "https://oaldawe.github.io/tablon-site"
 SUPPORT = "support@6ablon.app"
 
+# Whether the app is public in each store. While it is not, the badge is shown without a
+# link and a line under the buttons says that the app is coming soon there.
+LIVE = {"app_store": False, "google_play": False}
+
 TEXT = {
     "ar": {
         "dir": "rtl", "path": "", "assets": "assets", "other_href": "en/", "other_name": "English", "other_lang": "en",
@@ -24,6 +28,8 @@ TEXT = {
         "platforms": "للآيفون والأندرويد · بالعربية والإنجليزية",
         "apple_alt": "تنزيل من App Store", "google_alt": "احصل عليه من Google Play",
         "soon_small": "قريبًا على", "soon_label": "متجر هواوي AppGallery، قريبًا",
+        "apple_name": "App Store", "google_name": "Google Play", "and": " و ",
+        "soon_note": "قريبًا على {stores}.",
         "stage_alt": ["الرئيسية في طبلون: العداد، مصروف الشهر والصيانات القادمة", "التقارير في المظهر الفاتح"],
         "features": [
             {
@@ -73,6 +79,8 @@ TEXT = {
         "platforms": "For iPhone and Android · In English and Arabic",
         "apple_alt": "Download on the App Store", "google_alt": "Get it on Google Play",
         "soon_small": "Coming soon to", "soon_label": "HUAWEI AppGallery, coming soon",
+        "apple_name": "the App Store", "google_name": "Google Play", "and": " and ",
+        "soon_note": "Coming soon to {stores}.",
         "stage_alt": ["Tablon's Home: the odometer, this month's spend and upcoming services", "Reports in the light appearance"],
         "features": [
             {
@@ -146,12 +154,22 @@ def phone(t, lang, name, alt, cls="", eager=False):
             f'alt="{alt}" {loading}></figure>')
 
 
+def badge(href, live, image, width, height, alt):
+    """A store's own badge: a link once the app is public there, and only a picture before."""
+    picture = f'<img src="{image}" width="{width}" height="{height}" alt="{alt}">'
+    if live:
+        return f'<a class="store" href="{href}">{picture}</a>'
+    return f'<span class="store store--waiting">{picture}</span>'
+
+
 def stores(t, lang):
-    return (f'<div class="stores">'
-            f'<a class="store" href="{APP_STORE}"><img src="{t["assets"]}/img/app-store-{lang}.svg" width="120" height="40" alt="{t["apple_alt"]}"></a>'
-            f'<a class="store" href="{GOOGLE_PLAY}"><img src="{t["assets"]}/img/google-play-{lang}.png" width="564" height="168" alt="{t["google_alt"]}"></a>'
-            f'<span class="store store--soon" role="img" aria-label="{t["soon_label"]}"><small>{t["soon_small"]}</small><b dir="ltr">HUAWEI AppGallery</b></span>'
-            f'</div>')
+    apple = badge(APP_STORE, LIVE["app_store"], f'{t["assets"]}/img/app-store-{lang}.svg', 120, 40, t["apple_alt"])
+    google = badge(GOOGLE_PLAY, LIVE["google_play"], f'{t["assets"]}/img/google-play-{lang}.png', 564, 168, t["google_alt"])
+    huawei = (f'<span class="store store--soon" role="img" aria-label="{t["soon_label"]}">'
+              f'<small>{t["soon_small"]}</small><b dir="ltr">HUAWEI AppGallery</b></span>')
+    waiting = [name for name, key in ((t["apple_name"], "app_store"), (t["google_name"], "google_play")) if not LIVE[key]]
+    note = f'<p class="soon">{t["soon_note"].format(stores=t["and"].join(waiting))}</p>' if waiting else ""
+    return f'<div class="stores">{apple}{google}{huawei}</div>{note}'
 
 
 def feature(t, lang, item, flip):
