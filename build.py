@@ -181,6 +181,8 @@ def feature(t, lang, item, flip):
             f'<div class="shots{one}">{shots}</div></section>')
 
 
+# The page is served through Cloudflare, which would rewrite an email address in it and add a
+# script of its own to put it back. The email_off comments around the address tell it not to.
 def page(lang):
     t = dict(TEXT[lang])
     t["title"], t["description"] = html.escape(t["title"]), html.escape(t["description"])
@@ -246,7 +248,7 @@ def page(lang):
 </main>
 <footer class="foot">
 <div class="wrap">
-<nav>{foot}<a href="mailto:{SUPPORT}" dir="ltr">{SUPPORT}</a></nav>
+<nav>{foot}<!--email_off--><a href="mailto:{SUPPORT}" dir="ltr">{SUPPORT}</a><!--/email_off--></nav>
 <p class="fine" lang="en" dir="ltr">{t["fine"]}</p>
 </div>
 </footer>
