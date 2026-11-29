@@ -255,6 +255,46 @@ def page(lang):
 """
 
 
+def not_found():
+    """The page GitHub Pages serves for an address that does not exist. It can be asked for at
+    any depth, so its files are named from the site's root."""
+    return f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الصفحة غير موجودة — طبلون</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/img/icon-64.png" type="image/png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="top wrap">
+<a class="brand" href="/"><img src="/assets/img/icon-180.png" width="40" height="40" alt="">طبلون</a>
+<a class="lang" href="/en/" lang="en" hreflang="en">English</a>
+</header>
+<main>
+<section class="close wrap">
+<h2>هذه الصفحة غير موجودة</h2>
+<p>ربما تغيّر العنوان أو كُتب بخطأ. <a href="/">عُد إلى الصفحة الرئيسية</a>.</p>
+<p lang="en" dir="ltr">This page does not exist. <a href="/en/">Go to the home page</a>.</p>
+</section>
+</main>
+</body>
+</html>
+"""
+
+
+(ROOT / "404.html").write_text(not_found(), encoding="utf-8")
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{SITE}/{TEXT[lang]['path']}</loc></url>\n" for lang in TEXT)
+    + "</urlset>\n",
+    encoding="utf-8",
+)
+
 for lang in TEXT:
     target = ROOT / TEXT[lang]["path"] / "index.html"
     target.parent.mkdir(exist_ok=True)
