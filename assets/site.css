@@ -1,0 +1,176 @@
+/* طبلون · Tablon — the download page. The app's own look: a plain black backdrop,
+   white numbers, one amber accent, and the instrument cluster the name comes from. */
+
+@font-face { font-family: "Readex Pro"; font-weight: 400; font-display: swap; src: url("fonts/readex-regular.woff2") format("woff2"); }
+@font-face { font-family: "Readex Pro"; font-weight: 500; font-display: swap; src: url("fonts/readex-medium.woff2") format("woff2"); }
+@font-face { font-family: "Readex Pro"; font-weight: 700; font-display: swap; src: url("fonts/readex-bold.woff2") format("woff2"); }
+
+:root {
+  --bg: #000000;
+  --ink: #ffffff;
+  --mute: #a9a9ae;
+  --faint: #86868b;
+  --line: rgba(255, 255, 255, 0.14);
+  --amber: #ffb020;
+  --amber-ink: #1a1205;
+  --rim: #3a3a3c;
+  --page: min(100% - 2.5rem, 72rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); scrollbar-color: #3a3a3c #000; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Readex Pro", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+:lang(en) body, body:lang(en) { line-height: 1.65; }
+
+::selection { background: var(--amber); color: var(--amber-ink); }
+
+a { color: inherit; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+a:focus-visible, .store:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 0.5rem; }
+
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+.wrap { width: var(--page); margin-inline: auto; }
+
+/* Top bar */
+
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; font-weight: 700; font-size: 1.25rem; }
+.brand img { width: 2.5rem; height: 2.5rem; border-radius: 0.6rem; }
+.lang { font-size: 0.9375rem; color: var(--mute); text-decoration: none; padding: 0.5rem 0.25rem; transition: color 0.2s; }
+.lang:hover { color: var(--ink); }
+
+/* First screen */
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-block-start: clamp(1.5rem, 5vh, 4rem); }
+.hero h1 { font-size: clamp(2.75rem, 7.2vw, 5.5rem); font-weight: 700; line-height: 1.22; text-wrap: balance; }
+:lang(en) .hero h1 { line-height: 1.04; letter-spacing: -0.03em; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.lead { margin-block-start: 1.25rem; max-width: 34rem; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); color: var(--mute); }
+
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-block-start: 2rem; }
+.store { display: block; height: 3rem; border-radius: 0.5rem; transition: transform 0.25s var(--ease), opacity 0.2s; }
+.store img { height: 100%; width: auto; }
+a.store:hover { transform: translateY(-2px); }
+a.store:active { transform: translateY(0); opacity: 0.8; }
+.store--soon {
+  display: flex; flex-direction: column; justify-content: center; gap: 0.1rem;
+  padding-inline: 0.9rem; min-width: 9.25rem;
+  border: 1px solid #a6a6a6; border-radius: 0.5rem; background: #000;
+  color: var(--ink); opacity: 0.5; cursor: default; line-height: 1.15; text-align: start;
+}
+.store--soon small { font-size: 0.6875rem; font-weight: 400; }
+.store--soon b { font-size: 1.0625rem; font-weight: 500; letter-spacing: 0; }
+.platforms { margin-block-start: 1rem; font-size: 0.875rem; color: var(--faint); }
+
+.stage { container-type: inline-size; width: 100%; max-width: 31rem; margin-inline: auto; }
+.stage__in { position: relative; height: 124cqi; overflow: hidden; -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
+.dial { position: absolute; inset-block-start: 1cqi; inset-inline-start: 50%; width: 150cqi; max-width: none; translate: -50% 0; }
+[dir="rtl"] .dial { translate: 50% 0; }
+.dial .tick { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.5; }
+.dial .tick--major { stroke: rgba(255, 255, 255, 0.5); stroke-width: 2.5; }
+.dial text { fill: rgba(255, 255, 255, 0.34); font-size: 15px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.dial .sweep { fill: none; stroke: var(--amber); stroke-width: 4; stroke-linecap: round; }
+.dial .needle { stroke: var(--amber); stroke-width: 3; stroke-linecap: round; transform-box: view-box; transform-origin: 320px 320px; rotate: var(--needle); }
+
+.phone {
+  --w: 13rem;
+  position: relative; width: var(--w); flex: none;
+  padding: calc(var(--w) * 0.03); border-radius: calc(var(--w) * 0.16);
+  background: #0b0b0c;
+  box-shadow: 0 0 0 1px var(--rim), inset 0 0 0 1.5px #1d1d1f, 0 1.5rem 3rem -0.75rem rgba(0, 0, 0, 0.9);
+}
+.phone::before {
+  content: ""; position: absolute; z-index: 1;
+  inset-block-start: calc(var(--w) * 0.052); inset-inline-start: 50%; translate: -50% 0;
+  width: calc(var(--w) * 0.27); height: calc(var(--w) * 0.078); border-radius: 99rem; background: #000;
+}
+[dir="rtl"] .phone::before { translate: 50% 0; }
+.phone img { width: 100%; height: auto; border-radius: calc(var(--w) * 0.132); }
+
+.stage .phone { position: absolute; }
+.stage .phone--front { --w: 58cqi; inset-block-start: 15cqi; inset-inline-start: 1cqi; z-index: 2; }
+.stage .phone--back { --w: 47cqi; inset-block-start: 32cqi; inset-inline-start: 52cqi; }
+
+/* What it does */
+
+.feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-block: clamp(4.5rem, 11vw, 9rem) 0; }
+.feature h2, .more h2, .close h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+:lang(en) .feature h2, :lang(en) .more h2, :lang(en) .close h2 { line-height: 1.1; letter-spacing: -0.025em; }
+.feature p { margin-block-start: 1rem; max-width: 32rem; color: var(--mute); }
+.points { margin-block-start: 1.5rem; display: grid; gap: 0.6rem; max-width: 32rem; }
+.points li { position: relative; padding-inline-start: 1.6rem; }
+.points li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0.82em; width: 0.9rem; height: 2px; background: var(--amber); }
+
+.shots { display: flex; justify-content: center; align-items: flex-start; gap: clamp(0.75rem, 2.5vw, 1.75rem); }
+.shots .phone { --w: min(42vw, 13rem); }
+.shots .phone + .phone { margin-block-start: 3rem; }
+.shots--one .phone { --w: min(64vw, 16rem); }
+
+/* The rest, as a legend */
+
+.more { padding-block: clamp(5rem, 12vw, 10rem) 0; }
+.legend { margin-block-start: 2.5rem; display: grid; grid-template-columns: minmax(0, 1fr); border-block-start: 1px solid var(--line); }
+.legend div { padding-block: 1.25rem; border-block-end: 1px solid var(--line); }
+.legend dt { font-weight: 700; font-size: 1.125rem; }
+.legend dd { color: var(--mute); max-width: 26rem; }
+
+/* The close */
+
+.close { padding-block: clamp(5rem, 13vw, 11rem) clamp(4rem, 9vw, 7rem); text-align: center; }
+.close img.mark { width: 5rem; height: 5rem; border-radius: 1.15rem; margin: 0 auto 1.75rem; box-shadow: 0 0 0 1px var(--rim); }
+.close p { margin: 1rem auto 0; max-width: 30rem; color: var(--mute); }
+.close .stores { justify-content: center; }
+
+.foot { border-block-start: 1px solid var(--line); padding-block: 2rem 3rem; font-size: 0.875rem; color: var(--mute); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.foot nav a { text-decoration: none; }
+.foot nav a:hover { color: var(--ink); text-decoration: underline; }
+.foot .fine { margin-block-start: 1.25rem; color: var(--faint); font-size: 0.75rem; line-height: 1.7; }
+[dir="rtl"] .foot .fine { text-align: end; }
+
+/* Wider screens */
+
+@media (min-width: 40rem) {
+  .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .shots .phone { --w: 14rem; }
+  .shots--one .phone { --w: 17rem; }
+}
+
+@media (min-width: 56rem) {
+  .store { height: 3.375rem; }
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 2rem; }
+  .stage { max-width: 33rem; margin-inline: 0 auto; }
+  .stage__in { height: min(124cqi, 84vh); }
+  .feature { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); }
+  .feature--flip .shots { order: -1; }
+  .shots .phone { --w: clamp(12rem, 17vw, 15.5rem); }
+  .shots--one .phone { --w: clamp(15rem, 22vw, 19rem); }
+  .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* The one authored moment: the needle climbs once when the page opens. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .dial .needle { animation: climb 2.2s var(--ease) 0.15s backwards; }
+  .dial .sweep { animation: fill 2.2s var(--ease) 0.15s backwards; }
+  .stage .phone--front { animation: settle 1.4s var(--ease) backwards; }
+  .stage .phone--back { animation: settle 1.4s var(--ease) 0.12s backwards; }
+}
+@keyframes climb { from { rotate: 135deg; } }
+@keyframes fill { from { stroke-dashoffset: var(--full); } }
+@keyframes settle { from { transform: translateY(2.5rem); } }
