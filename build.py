@@ -2,6 +2,7 @@
 
 Run from the repository's root: python3 build.py
 """
+import html
 import math
 from pathlib import Path
 
@@ -163,7 +164,8 @@ def feature(t, lang, item, flip):
 
 
 def page(lang):
-    t = TEXT[lang]
+    t = dict(TEXT[lang])
+    t["title"], t["description"] = html.escape(t["title"]), html.escape(t["description"])
     a = t["assets"]
     url = f'{SITE}/{t["path"]}'
     features = "\n".join(feature(t, lang, item, index % 2 == 1) for index, item in enumerate(t["features"]))
