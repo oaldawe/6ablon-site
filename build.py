@@ -3,6 +3,7 @@
 Run from the repository's root: python3 build.py
 """
 import html
+import json
 import math
 from pathlib import Path
 
@@ -291,6 +292,42 @@ def not_found():
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}/{TEXT[lang]['path']}</loc></url>\n" for lang in TEXT)
     + "</urlset>\n",
+    encoding="utf-8",
+)
+
+# What ties the domain to the two apps, so that a passkey made for 6ablon.app can be used by
+# them: Apple reads the first file, Android the second. Every value is public: the Apple team
+# and bundle identifiers, and the fingerprints of the certificates the Android app is signed
+# with (Google Play's two app signing keys, the upload key, and the test builds' key).
+ANDROID_RELATIONS = ["delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds"]
+ANDROID_APPS = {
+    "com.osamaaldhawi.tablon": [
+        "A8:7C:4A:27:42:B0:30:E9:FC:2F:D8:7C:B5:67:B7:CE:C0:95:06:54:86:C9:B3:FA:3C:4B:FC:D0:EC:7D:81:E3",
+        "25:4B:CF:04:35:00:46:40:CA:AB:BD:CA:DF:1D:68:47:A9:5F:B2:2F:50:98:14:6A:F6:57:AF:B0:14:54:59:61",
+        "41:52:C9:CD:CF:CE:4B:53:91:F0:81:2A:4A:67:BE:F7:98:23:09:43:2A:6A:51:4A:1D:0D:C8:DD:39:FA:03:4C",
+    ],
+    "com.osamaaldhawi.tablon.debug": [
+        "02:69:C4:4B:E7:81:1B:09:6F:67:07:B2:B9:14:46:4B:00:E6:56:B4:46:79:B9:61:22:7E:22:9F:9E:F8:A4:28",
+    ],
+}
+WELL_KNOWN = ROOT / ".well-known"
+WELL_KNOWN.mkdir(exist_ok=True)
+(WELL_KNOWN / "apple-app-site-association").write_text(
+    json.dumps({"webcredentials": {"apps": ["8V25E4ENDG.com.osamaaldhawi.tablon"]}}, indent=2) + "\n",
+    encoding="utf-8",
+)
+(WELL_KNOWN / "assetlinks.json").write_text(
+    json.dumps(
+        [
+            {
+                "relation": ANDROID_RELATIONS,
+                "target": {"namespace": "android_app", "package_name": package, "sha256_cert_fingerprints": fingerprints},
+            }
+            for package, fingerprints in ANDROID_APPS.items()
+        ],
+        indent=2,
+    )
+    + "\n",
     encoding="utf-8",
 )
 

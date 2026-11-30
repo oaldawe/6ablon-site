@@ -1,0 +1,30 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.osamaaldhawi.tablon",
+      "sha256_cert_fingerprints": [
+        "A8:7C:4A:27:42:B0:30:E9:FC:2F:D8:7C:B5:67:B7:CE:C0:95:06:54:86:C9:B3:FA:3C:4B:FC:D0:EC:7D:81:E3",
+        "25:4B:CF:04:35:00:46:40:CA:AB:BD:CA:DF:1D:68:47:A9:5F:B2:2F:50:98:14:6A:F6:57:AF:B0:14:54:59:61",
+        "41:52:C9:CD:CF:CE:4B:53:91:F0:81:2A:4A:67:BE:F7:98:23:09:43:2A:6A:51:4A:1D:0D:C8:DD:39:FA:03:4C"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.osamaaldhawi.tablon.debug",
+      "sha256_cert_fingerprints": [
+        "02:69:C4:4B:E7:81:1B:09:6F:67:07:B2:B9:14:46:4B:00:E6:56:B4:46:79:B9:61:22:7E:22:9F:9E:F8:A4:28"
+      ]
+    }
+  }
+]
