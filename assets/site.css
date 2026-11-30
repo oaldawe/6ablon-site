@@ -79,7 +79,6 @@ a.store:active { transform: translateY(0); opacity: 0.8; }
 .soon { position: relative; margin-block-start: 1rem; padding-inline-start: 1.1rem; font-size: 0.9375rem; color: var(--ink); }
 .soon::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 0.72em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--amber); }
 .close .soon { display: inline-block; }
-.platforms { margin-block-start: 0.5rem; font-size: 0.875rem; color: var(--faint); }
 
 .stage { container-type: inline-size; width: 100%; max-width: 31rem; margin-inline: auto; }
 .stage__in { position: relative; height: 124cqi; overflow: hidden; -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }

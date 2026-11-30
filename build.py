@@ -25,7 +25,6 @@ TEXT = {
         "name": "طبلون",
         "h1": "سيارتك <em>بالأرقام.</em>",
         "lead": "طبلون سجلٌّ كامل لسيارتك في جيبك: كم صرفت، كم تستهلك، ومتى موعد الصيانة القادمة.",
-        "platforms": "للآيفون والأندرويد · بالعربية والإنجليزية",
         "apple_alt": "تنزيل من App Store", "google_alt": "احصل عليه من Google Play",
         "soon_small": "قريبًا على", "soon_label": "متجر هواوي AppGallery، قريبًا",
         "apple_name": "App Store", "google_name": "Google Play", "and": " و ",
@@ -76,7 +75,6 @@ TEXT = {
         "name": "Tablon",
         "h1": "Your car, <em>in numbers.</em>",
         "lead": "Tablon is a full record of your car in your pocket: what you spent, what it burns, and when the next service is due.",
-        "platforms": "For iPhone and Android · In English and Arabic",
         "apple_alt": "Download on the App Store", "google_alt": "Get it on Google Play",
         "soon_small": "Coming soon to", "soon_label": "HUAWEI AppGallery, coming soon",
         "apple_name": "the App Store", "google_name": "Google Play", "and": " and ",
@@ -226,7 +224,6 @@ def page(lang):
 <h1>{t["h1"]}</h1>
 <p class="lead">{t["lead"]}</p>
 {stores(t, lang)}
-<p class="platforms">{t["platforms"]}</p>
 </div>
 <div class="stage"><div class="stage__in">
 {dial()}
