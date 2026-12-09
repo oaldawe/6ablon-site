@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Tablon app icon v2: one gold line drawing of a car front with a round gauge in the middle, on deep navy.
+       Full-bleed square, no corner radius and no margin: the OS applies its own mask.
+       The left half is drawn once and mirrored, so the symmetry is exact. Every stroke is 48 wide, round caps and joins.
+       Navy #003C6B fading to #00284A. Gold = the compass gold (#E9B55A) with a light-to-warm gradient. -->
+  <defs>
+    <clipPath id="round"><rect width="1024" height="1024" rx="229"/></clipPath>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#003C6B"/>
+      <stop offset="1" stop-color="#00284A"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="760">
+      <stop offset="0" stop-color="#F2C874"/>
+      <stop offset="1" stop-color="#E2A94A"/>
+    </linearGradient>
+
+    <!-- Left half of the car: roof, windscreen pillar, shoulder, fender, side, bumper, headlight. -->
+    <g id="half" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M512 262 C 470 262 424 264 392 272 C 360 280 340 298 322 324 L 288 374 C 276 392 262 398 240 402 C 196 410 160 426 152 468 C 146 504 148 556 160 614 C 170 664 196 690 246 694 L 342 694"/>
+      <path d="M216 482 C 256 474 292 482 322 502"/>
+    </g>
+
+  </defs>
+<g clip-path="url(#round)">
+
+  <rect id="bg" width="1024" height="1024" fill="url(#navy)"/>
+
+  <g id="art" transform="translate(0 21)" stroke="url(#gold)" fill="none" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <use xlink:href="#half"/>
+      <use xlink:href="#half" transform="translate(1024 0) scale(-1 1)"/>
+    </g>
+    <!-- The bumper stops short of the gauge so the ring keeps a clear gap. Gauge: ring, three ticks (left, top, right), needle and hub. -->
+    <circle cx="512" cy="590" r="130"/>
+    <path d="M404 590 H430 M594 590 H620 M512 482 V508" stroke-width="36"/>
+    <path d="M512 590 L576 526" stroke-width="36"/>
+    <circle cx="512" cy="590" r="30" fill="url(#gold)" stroke="none"/>
+  </g>
+</g>
+</svg>
