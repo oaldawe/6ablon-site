@@ -2,67 +2,97 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tablon: Fuel, service &amp; car documents</title>
-<meta name="description" content="Tablon is a full record of your car: log fuel, maintenance and running costs, see your real consumption, and get a reminder before the oil change or insurance is due. For iPhone and Android.">
-<meta name="theme-color" content="#0b0f18">
+<title>Tablon | Fuel, maintenance and car expenses</title>
+<meta name="description" content="Track fuel, service and expenses and find your parked car with Tablon for iPhone and Android.">
+<meta name="theme-color" content="#051930">
 <link rel="canonical" href="https://6ablon.app/en/">
 <link rel="alternate" hreflang="ar" href="https://6ablon.app/">
 <link rel="alternate" hreflang="en" href="https://6ablon.app/en/">
 <link rel="alternate" hreflang="x-default" href="https://6ablon.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://6ablon.app/en/">
-<meta property="og:title" content="Tablon: Fuel, service &amp; car documents">
-<meta property="og:description" content="Tablon is a full record of your car: log fuel, maintenance and running costs, see your real consumption, and get a reminder before the oil change or insurance is due. For iPhone and Android.">
-<meta property="og:image" content="https://6ablon.app/assets/img/share-v2-en.jpg">
+<meta property="og:title" content="Tablon | Fuel, maintenance and car expenses">
+<meta property="og:description" content="Track fuel, service and expenses and find your parked car with Tablon for iPhone and Android.">
+<meta property="og:locale" content="en_KW">
+<meta property="og:image" content="https://6ablon.app/assets/share-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tablon · Dashboard">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://6ablon.app/assets/img/share-v2-en.jpg">
-<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
-<link rel="icon" href="../assets/img/icon-64.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="../assets/img/icon-180.png">
-<link rel="preload" href="../assets/fonts/readex-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/readex-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/web.css">
 </head>
 <body>
-<header class="top wrap">
-<a class="brand" href="https://6ablon.app/en/"><img src="../assets/img/icon-180.png" width="40" height="40" alt="">Tablon</a>
-<a class="lang" href="../" lang="ar" hreflang="ar">العربية</a>
-</header>
-<main>
-<section class="hero wrap">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html"><img src="../assets/icon.png" width="48" height="48" alt="">Tablon</a>
+<nav aria-label="Main navigation">
+<a href="#tour">App tour</a>
+<a href="#questions">FAQ</a>
+<a href="../privacy.html#english">Privacy</a>
+</nav>
+<a class="language" href="../index.html" lang="ar" dir="rtl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2C6 8 6 16 12 22C18 16 18 8 12 2"/></svg>العربية</a>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="landscape"></div>
+<div class="wrap lead">
+<div class="copy">
+<p class="eyebrow">Tablon for iPhone and Android</p>
+<h1>Your car, <span>at a glance</span></h1>
+<p class="intro">Know when service is due, what you’ve spent and where you parked.</p>
+<a class="cta" href="#tour">Explore the app<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+<p class="beta">Closed beta · By invitation only</p>
+</div>
+<div class="device"><img fetchpriority="high" src="../assets/ios-en-0.webp" width="798" height="1734" alt="Your dashboard · iPhone"></div>
+</div>
+</section>
+<section class="wrap tour" id="tour">
+<h2>Explore Tablon</h2>
+<p>Choose a device and select any screen to enlarge it.</p>
+<fieldset>
+<legend class="visually-hidden">Choose a device</legend>
+<input class="visually-hidden" type="radio" name="device" id="ios" checked><label for="ios"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M10 19h4"/></svg>iPhone</label>
+<input class="visually-hidden" type="radio" name="device" id="android"><label for="android"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M10 19h4"/></svg>Android</label>
+<div class="gallery ios" lang="en">
+<article><h3>Your dashboard</h3><p>See your mileage and next service at a glance.</p><a class="device" href="../assets/ios-en-0.webp" aria-label="Enlarge Your dashboard · iPhone"><img loading="lazy" src="../assets/ios-en-0.webp" width="798" height="1734" alt="Your dashboard · iPhone"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Fuel stops</h3><p>Enter the amount and litres at the pump and check the numbers before saving.</p><a class="device" href="../assets/ios-en-1.webp" aria-label="Enlarge Fuel stops · iPhone"><img loading="lazy" src="../assets/ios-en-1.webp" width="798" height="1734" alt="Fuel stops · iPhone"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Service schedule</h3><p>Check when oil changes and tyre replacements are due by date or mileage.</p><a class="device" href="../assets/ios-en-2.webp" aria-label="Enlarge Service schedule · iPhone"><img loading="lazy" src="../assets/ios-en-2.webp" width="798" height="1734" alt="Service schedule · iPhone"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Where did I park?</h3><p>Save your parking spot and follow the directions back to your car.</p><a class="device" href="../assets/ios-en-3.webp" aria-label="Enlarge Where did I park? · iPhone"><img loading="lazy" src="../assets/ios-en-3.webp" width="798" height="1734" alt="Where did I park? · iPhone"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Renewals</h3><p>Keep track of expiry dates so you know when to renew.</p><a class="device" href="../assets/ios-en-4.webp" aria-label="Enlarge Renewals · iPhone"><img loading="lazy" src="../assets/ios-en-4.webp" width="798" height="1734" alt="Renewals · iPhone"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Running costs</h3><p>Compare fuel and service expenses over time.</p><a class="device" href="../assets/ios-en-5.webp" aria-label="Enlarge Running costs · iPhone"><img loading="lazy" src="../assets/ios-en-5.webp" width="798" height="1734" alt="Running costs · iPhone"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+</div>
+<div class="gallery android" lang="en">
+<article><h3>Your dashboard</h3><p>See your mileage and next service at a glance.</p><a class="device" href="../assets/android-en-0.webp" aria-label="Enlarge Your dashboard · Android"><img loading="lazy" src="../assets/android-en-0.webp" width="798" height="1636" alt="Your dashboard · Android"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Fuel stops</h3><p>Enter the amount and litres at the pump and check the numbers before saving.</p><a class="device" href="../assets/android-en-1.webp" aria-label="Enlarge Fuel stops · Android"><img loading="lazy" src="../assets/android-en-1.webp" width="798" height="1636" alt="Fuel stops · Android"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Service schedule</h3><p>Check when oil changes and tyre replacements are due by date or mileage.</p><a class="device" href="../assets/android-en-2.webp" aria-label="Enlarge Service schedule · Android"><img loading="lazy" src="../assets/android-en-2.webp" width="798" height="1636" alt="Service schedule · Android"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Where did I park?</h3><p>Save your parking spot and follow the directions back to your car.</p><a class="device" href="../assets/android-en-3.webp" aria-label="Enlarge Where did I park? · Android"><img loading="lazy" src="../assets/android-en-3.webp" width="798" height="1636" alt="Where did I park? · Android"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Renewals</h3><p>Keep track of expiry dates so you know when to renew.</p><a class="device" href="../assets/android-en-4.webp" aria-label="Enlarge Renewals · Android"><img loading="lazy" src="../assets/android-en-4.webp" width="798" height="1636" alt="Renewals · Android"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+<article><h3>Running costs</h3><p>Compare fuel and service expenses over time.</p><a class="device" href="../assets/android-en-5.webp" aria-label="Enlarge Running costs · Android"><img loading="lazy" src="../assets/android-en-5.webp" width="798" height="1636" alt="Running costs · Android"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M4 14v6h6m4 0h6v-6"/></svg></span></a></article>
+</div>
+</fieldset>
+</section>
+<section id="questions"><div class="wrap faq">
+<h2>Questions &amp; answers</h2>
 <div>
-<h1>Your car, <em>in numbers.</em></h1>
-<p class="lead">Tablon is a full record of your car in your pocket: what you spent, what it burns, and when the next service is due.</p>
-<div class="stores"><span class="store store--waiting"><img src="../assets/img/app-store-en.svg" width="120" height="40" alt="Download on the App Store"></span><span class="store store--waiting"><img src="../assets/img/google-play-en.png" width="564" height="168" alt="Get it on Google Play"></span><span class="store store--soon" role="img" aria-label="HUAWEI AppGallery, coming soon"><small>Coming soon to</small><b dir="ltr">HUAWEI AppGallery</b></span></div><p class="soon">Coming soon to the App Store and Google Play.</p>
-</div>
-<div class="stage"><div class="stage__in">
-<svg class="dial" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><line class="tick tick--major" x1="120.6" y1="519.4" x2="105.0" y2="535.0"/><text x="134.7" y="505.3">0</text><line class="tick" x1="99.5" y1="508.3" x2="88.8" y2="517.4"/><line class="tick" x1="85.4" y1="490.5" x2="74.1" y2="498.7"/><line class="tick" x1="72.7" y1="471.5" x2="60.8" y2="478.8"/><line class="tick" x1="61.6" y1="451.7" x2="49.1" y2="458.0"/><line class="tick tick--major" x1="59.5" y1="427.9" x2="39.1" y2="436.3"/><text x="77.9" y="420.3">20</text><line class="tick" x1="44.2" y1="409.6" x2="30.9" y2="413.9"/><line class="tick" x1="38.0" y1="387.7" x2="24.4" y2="391.0"/><line class="tick" x1="33.6" y1="365.4" x2="19.7" y2="367.6"/><line class="tick" x1="30.9" y1="342.8" x2="16.9" y2="343.9"/><line class="tick tick--major" x1="38.0" y1="320.0" x2="16.0" y2="320.0"/><text x="58.0" y="320.0">40</text><line class="tick" x1="30.9" y1="297.2" x2="16.9" y2="296.1"/><line class="tick" x1="33.6" y1="274.6" x2="19.7" y2="272.4"/><line class="tick" x1="38.0" y1="252.3" x2="24.4" y2="249.0"/><line class="tick" x1="44.2" y1="230.4" x2="30.9" y2="226.1"/><line class="tick tick--major" x1="59.5" y1="212.1" x2="39.1" y2="203.7"/><text x="77.9" y="219.7">60</text><line class="tick" x1="61.6" y1="188.3" x2="49.1" y2="182.0"/><line class="tick" x1="72.7" y1="168.5" x2="60.8" y2="161.2"/><line class="tick" x1="85.4" y1="149.5" x2="74.1" y2="141.3"/><line class="tick" x1="99.5" y1="131.7" x2="88.8" y2="122.6"/><line class="tick tick--major" x1="120.6" y1="120.6" x2="105.0" y2="105.0"/><text x="134.7" y="134.7">80</text><line class="tick" x1="131.7" y1="99.5" x2="122.6" y2="88.8"/><line class="tick" x1="149.5" y1="85.4" x2="141.3" y2="74.1"/><line class="tick" x1="168.5" y1="72.7" x2="161.2" y2="60.8"/><line class="tick" x1="188.3" y1="61.6" x2="182.0" y2="49.1"/><line class="tick tick--major" x1="212.1" y1="59.5" x2="203.7" y2="39.1"/><text x="219.7" y="77.9">100</text><line class="tick" x1="230.4" y1="44.2" x2="226.1" y2="30.9"/><line class="tick" x1="252.3" y1="38.0" x2="249.0" y2="24.4"/><line class="tick" x1="274.6" y1="33.6" x2="272.4" y2="19.7"/><line class="tick" x1="297.2" y1="30.9" x2="296.1" y2="16.9"/><line class="tick tick--major" x1="320.0" y1="38.0" x2="320.0" y2="16.0"/><text x="320.0" y="58.0">120</text><line class="tick" x1="342.8" y1="30.9" x2="343.9" y2="16.9"/><line class="tick" x1="365.4" y1="33.6" x2="367.6" y2="19.7"/><line class="tick" x1="387.7" y1="38.0" x2="391.0" y2="24.4"/><line class="tick" x1="409.6" y1="44.2" x2="413.9" y2="30.9"/><line class="tick tick--major" x1="427.9" y1="59.5" x2="436.3" y2="39.1"/><text x="420.3" y="77.9">140</text><line class="tick" x1="451.7" y1="61.6" x2="458.0" y2="49.1"/><line class="tick" x1="471.5" y1="72.7" x2="478.8" y2="60.8"/><line class="tick" x1="490.5" y1="85.4" x2="498.7" y2="74.1"/><line class="tick" x1="508.3" y1="99.5" x2="517.4" y2="88.8"/><line class="tick tick--major" x1="519.4" y1="120.6" x2="535.0" y2="105.0"/><text x="505.3" y="134.7">160</text><line class="tick" x1="540.5" y1="131.7" x2="551.2" y2="122.6"/><line class="tick" x1="554.6" y1="149.5" x2="565.9" y2="141.3"/><line class="tick" x1="567.3" y1="168.5" x2="579.2" y2="161.2"/><line class="tick" x1="578.4" y1="188.3" x2="590.9" y2="182.0"/><line class="tick tick--major" x1="580.5" y1="212.1" x2="600.9" y2="203.7"/><text x="562.1" y="219.7">180</text><line class="tick" x1="595.8" y1="230.4" x2="609.1" y2="226.1"/><line class="tick" x1="602.0" y1="252.3" x2="615.6" y2="249.0"/><line class="tick" x1="606.4" y1="274.6" x2="620.3" y2="272.4"/><line class="tick" x1="609.1" y1="297.2" x2="623.1" y2="296.1"/><line class="tick tick--major" x1="602.0" y1="320.0" x2="624.0" y2="320.0"/><text x="582.0" y="320.0">200</text><line class="tick" x1="609.1" y1="342.8" x2="623.1" y2="343.9"/><line class="tick" x1="606.4" y1="365.4" x2="620.3" y2="367.6"/><line class="tick" x1="602.0" y1="387.7" x2="615.6" y2="391.0"/><line class="tick" x1="595.8" y1="409.6" x2="609.1" y2="413.9"/><line class="tick tick--major" x1="580.5" y1="427.9" x2="600.9" y2="436.3"/><text x="562.1" y="420.3">220</text><line class="tick" x1="578.4" y1="451.7" x2="590.9" y2="458.0"/><line class="tick" x1="567.3" y1="471.5" x2="579.2" y2="478.8"/><line class="tick" x1="554.6" y1="490.5" x2="565.9" y2="498.7"/><line class="tick" x1="540.5" y1="508.3" x2="551.2" y2="517.4"/><line class="tick tick--major" x1="519.4" y1="519.4" x2="535.0" y2="535.0"/><text x="505.3" y="505.3">240</text><circle class="sweep" cx="320" cy="320" r="312" transform="rotate(135 320 320)" stroke-dasharray="808.6 1960.4" style="--full: 808.6"/><line class="needle" x1="470" y1="320" x2="620" y2="320" style="--needle: 283.5deg"/></svg>
-<figure class="phone phone--front"><img src="../assets/img/en-home-dark.webp" width="780" height="1613" alt="Tablon's Home: your car, the next service and where you parked" fetchpriority="high"></figure>
-<figure class="phone phone--back"><img src="../assets/img/en-parking-light.webp" width="780" height="1613" alt="The "Where did I park?" compass that points you to your car" fetchpriority="high"></figure>
-</div></div>
-</section>
-<section class="feature wrap"><div><h2>A fill-up in seconds</h2><p>Type two of amount, quantity and price per liter, and the third is worked out for you. The odometer is read with the camera instead of typed.</p><ul class="points"><li>Real consumption, measured between full tanks</li><li>L/100 km, km/L or miles per gallon</li><li>Fuel, maintenance and expenses in one log</li></ul></div><div class="shots"><figure class="phone"><img src="../assets/img/en-fuel-dark.webp" width="780" height="1613" alt="Finishing a fill-up: cost, liters and odometer" loading="lazy" decoding="async"></figure><figure class="phone"><img src="../assets/img/en-log-light.webp" width="780" height="1613" alt="Service: the log of services and what each cost" loading="lazy" decoding="async"></figure></div></section>
-<section class="feature feature--flip wrap"><div><h2>See where the money goes</h2><p>A report for each month and for six months: fuel, maintenance and other expenses, with average consumption and cost per kilometer.</p><ul class="points"><li>Total spend and each category's share</li><li>Distance driven in each period</li><li>Export the car's record as a PDF, with Premium</li></ul></div><div class="shots"><figure class="phone"><img src="../assets/img/en-stats-dark.webp" width="780" height="1613" alt="Stats: total spend, fuel, distance and consumption" loading="lazy" decoding="async"></figure><figure class="phone"><img src="../assets/img/en-month-light.webp" width="780" height="1613" alt="The monthly expense report against last month" loading="lazy" decoding="async"></figure></div></section>
-<section class="feature wrap"><div><h2>Never miss a date</h2><p>A reminder before the oil and filters are due, by distance or by date, whichever comes first, and before the insurance, registration or driving license expires.</p><ul class="points"><li>38 kinds of maintenance to pick from</li><li>Photos of your documents, always with you</li><li>Documents and their photos never reach our servers</li></ul></div><div class="shots"><figure class="phone"><img src="../assets/img/en-schedules-dark.webp" width="780" height="1613" alt="Service schedules suggested from your history" loading="lazy" decoding="async"></figure><figure class="phone"><img src="../assets/img/en-documents-light.webp" width="780" height="1613" alt="Documents and their expiry dates" loading="lazy" decoding="async"></figure></div></section>
-<section class="more wrap">
-<h2>And the details that matter</h2>
-<dl class="legend"><div><dt>iPhone and Android together</dt><dd>Your record lives in your account and syncs between your phones.</dd></div><div><dt>Works offline</dt><dd>Log anywhere; it syncs when the connection is back.</dd></div><div><dt>Your units, your currency</dt><dd>Kilometers or miles, liters or gallons, in your own currency.</dd></div><div><dt>Light and dark</dt><dd>Follows your phone, or pick one yourself.</dd></div><div><dt>No ads</dt><dd>No ads in the app, with or without a subscription.</dd></div><div><dt>Free, with optional Premium</dt><dd>Unlimited vehicles, year and all-time reports, unlimited documents.</dd></div></dl>
-</section>
-<section class="close wrap">
-<img class="mark" src="../assets/img/icon-180.png" width="80" height="80" alt="" loading="lazy">
-<h2>Start with your next fill-up</h2>
-<p>Get Tablon, add your car, and log your next fill-up. The app works out the rest.</p>
-<div class="stores"><span class="store store--waiting"><img src="../assets/img/app-store-en.svg" width="120" height="40" alt="Download on the App Store"></span><span class="store store--waiting"><img src="../assets/img/google-play-en.png" width="564" height="168" alt="Get it on Google Play"></span><span class="store store--soon" role="img" aria-label="HUAWEI AppGallery, coming soon"><small>Coming soon to</small><b dir="ltr">HUAWEI AppGallery</b></span></div><p class="soon">Coming soon to the App Store and Google Play.</p>
-</section>
+<details><summary>How can I get Tablon?</summary><p>Tablon is in closed testing on iPhone and Android. If you have an invitation, open its link on your phone and follow the steps.</p></details>
+<details><summary>Can I add more than one car?</summary><p>Yes. Each car has its own records. Use the arrows on the dashboard photo to switch cars.</p></details>
+<details><summary>Do I need the camera to log fuel?</summary><p>You can enter the numbers by hand. If you scan the pump, check the amount and litres against the display before saving.</p></details>
+<details><summary>How can I get help?</summary><p>Email us at <!--email_off--><a href="mailto:support@6ablon.app" dir="ltr">support@6ablon.app</a><!--/email_off--></p></details>
+</div></div></section>
 </main>
-<footer class="foot">
-<div class="wrap">
-<nav><a href="https://oaldawe.github.io/tablon-site/">Support</a><a href="https://oaldawe.github.io/tablon-site/terms.html#english">Terms of Use</a><a href="https://oaldawe.github.io/tablon-site/privacy.html#english">Privacy Policy</a><a href="https://oaldawe.github.io/tablon-site/delete-account.html#english">Delete account</a><!--email_off--><a href="mailto:support@6ablon.app" dir="ltr">support@6ablon.app</a><!--/email_off--></nav>
-<p class="fine" lang="en" dir="ltr">© 2026 Osama Aldhawi. Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC. HUAWEI AppGallery is a trademark of Huawei Technologies Co., Ltd.</p>
-</div>
-</footer>
+<footer><div class="wrap bar">
+<a class="logo" href="index.html"><img src="../assets/icon.png" width="48" height="48" alt="">Tablon</a>
+<nav aria-label="Useful links">
+<a href="../privacy.html#english">Privacy policy</a>
+<a href="../terms.html#english">Terms of use</a>
+<a href="../delete-account.html#english">Delete account</a>
+</nav>
+<!--email_off--><a class="contact" dir="ltr" href="mailto:support@6ablon.app"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M2 6l10 8L22 6"/></svg>support@6ablon.app</a><!--/email_off-->
+</div><p class="wrap copyright" dir="ltr" lang="en">© 2026 Osama Aldhawi</p></footer>
 </body>
 </html>
